@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مِـثـابَـر — نظام التخطيط وإدارة الإنجاز الشخصي المتكامل V2</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-0:#050508;--bg-1:#0c0c14;--bg-2:#12121e;--bg-3:#1a1a2e;--bg-4:#22223d;
+  --glass:rgba(255,255,255,0.03);--glass2:rgba(255,255,255,0.06);--glass3:rgba(255,255,255,0.1);
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.15);--border3:rgba(255,255,255,0.25);
+  --t0:#ffffff;--t1:#e8e8f4;--t2:#a0a0c0;--t3:#606080;--t4:#404060;
+  --a:#1e40af;--a2:#3b82f6;--b:#00e5ff;--b2:#66f0ff;
+  --c:#ff4d8d;--c2:#ff7aaa;--d:#ffc333;--d2:#ffd97a;--e:#3dffa0;--e2:#6fffbb;
+  --r:12px;--r2:20px;--r3:28px;--nav-w:240px;--hh:60px;
+}
+body.light{
+  --bg-0:#f4f4fa;--bg-1:#fcfcfd;--bg-2:#ffffff;--bg-3:#eaeaf5;--bg-4:#dedeef;
+  --glass:rgba(0,0,0,0.02);--glass2:rgba(0,0,0,0.05);--glass3:rgba(0,0,0,0.09);
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);--border3:rgba(0,0,0,0.25);
+  --t0:#0b0b1a;--t1:#1e1e35;--t2:#55557d;--t3:#8888aa;--t4:#b8b8cf;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Tajawal',sans-serif;background:var(--bg-0);color:var(--t1);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s;padding-bottom:70px;}
+@media(min-width: 769px) { body { padding-bottom: 0; } }
+
+button,input,select,textarea{font-family:inherit;outline:none;}
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:var(--bg-1);}
+::-webkit-scrollbar-thumb{background:var(--a2);border-radius:4px;}
+
+#app{display:flex;flex-direction:column;height:100vh;position:relative;z-index:1;}
+@media(min-width: 769px) { #app { flex-direction: row; } }
+
+.sidebar{width:100%;height:65px;background:var(--bg-1);border-top:1px solid var(--border);
+  display:flex;flex-direction:row;justify-content:space-around;position:fixed;bottom:0;left:0;z-index:1000;padding:5px 0;}
+@media(min-width: 769px) {
+  .sidebar { width:var(--nav-w); height:100vh; border-left:1px solid var(--border); border-top:none;
+    flex-direction:column; justify-content:flex-start; position:relative; inset:auto; padding:0; }
+}
+
+.sidebar-logo{display:none;}
+@media(min-width: 769px) {
+  .sidebar-logo { height:var(--hh); padding:0 18px; display:flex; align-items:center; gap:10px; border-bottom:1px solid var(--border); }
+  .logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--a),var(--a2));display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:900;color:#fff;}
+  .logo-text{font-size:1.2rem;font-weight:800;background:linear-gradient(135deg,var(--a2),var(--b2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+}
+
+.nav-section{display:flex; flex-direction:row; width:100%; justify-content:space-around; align-items:center;}
+@media(min-width: 769px) {
+  .nav-section { flex-direction:column; padding:12px 10px 4px; flex:1; justify-content:flex-start; width:100%; }
+}
+
+.nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;border-radius:var(--r);color:var(--t3);font-size:.7rem;font-weight:500;cursor:pointer;background:none;border:none;flex:1;}
+@media(min-width: 769px) {
+  .nav-item { flex-direction:row; justify-content:flex-start; gap:12px; padding:12px; font-size:.87rem; margin-bottom:4px; text-align:right; flex:none; width:100%; }
+  .nav-item:hover{background:var(--glass2);color:var(--t1);}
+}
+.nav-item.active{color:var(--a2);font-weight:700;background:rgba(59,130,246,.08);}
+
+.nav-icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;}
+@media(min-width: 769px) { .nav-icon { font-size:1.1rem; width:20px; height:20px; } }
+
+.main-area{flex:1;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;min-width:0;height:100vh;}
+.topbar{height:var(--hh);background:var(--bg-1);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 16px;gap:10px;flex-shrink:0;}
+.topbar-title{font-size:1rem;font-weight:800;color:var(--t0);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+.btn{padding:10px 14px;border:none;border-radius:var(--r);font-size:.82rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:all .2s;}
+.btn-primary{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;box-shadow:0 4px 12px rgba(59,130,246,0.2);}
+.btn-ghost{background:var(--glass2);color:var(--t2);border:1px solid var(--border2);}
+.btn-sm{padding:6px 12px;font-size:.78rem;border-radius:8px;}
+.btn-icon{width:42px;height:42px;padding:0;flex-shrink:0;}
+
+.view{display:none;flex:1;}
+.view.active{display:flex;flex-direction:column;}
+.view-body{padding:14px;flex:1;}
+@media(min-width: 769px) { .view-body { padding:24px; } }
+
+.evaluation-panel {
+  background: linear-gradient(135deg, var(--bg-2), var(--bg-3));
+  border: 1px solid var(--border2);
+  border-radius: var(--r2);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.eval-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+@media(min-width: 576px) { .eval-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.eval-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 16px;
+  text-align: center;
+}
+.eval-title { font-size: 0.8rem; color: var(--t2); font-weight: 700; margin-bottom: 6px; }
+.eval-value { font-size: 1.8rem; font-weight: 900; color: var(--t0); }
+
+.prog-bar-container { height: 8px; background: var(--bg-4); border-radius: 4px; overflow: hidden; margin-top: 10px; }
+.prog-bar-fill { height: 100%; background: linear-gradient(90deg, var(--a2), var(--b)); width: 0%; transition: width 0.4s ease; }
+
+.badge-status {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-top: 6px;
+}
+.badge-gold { background: rgba(255,195,51,0.12); color: var(--d); border: 1px solid rgba(255,195,51,0.25); }
+
+.guide-table-container {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 16px;
+  margin-top: 16px;
+}
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 0.85rem;
+}
+.guide-table th, .guide-table td {
+  padding: 12px 10px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+}
+.guide-table th { color: var(--t2); font-weight: 700; background: var(--glass); }
+.guide-table td { color: var(--t1); }
+
+.dp-container{display:flex;flex-direction:column-reverse;gap:16px;}
+@media(min-width: 992px) { .dp-container { display:grid; grid-template-columns:1fr 340px; gap:20px; } }
+
+.dp-weeks-matrix{display:flex;flex-direction:column;gap:16px;}
+.dp-week-block{background:var(--bg-1);border:1px solid var(--border2);border-radius:var(--r);padding:14px;}
+.dp-week-title{font-size:0.95rem;font-weight:800;color:var(--a2);margin-bottom:12px;padding-bottom:6px;border-bottom:1px dashed var(--border2);}
+
+.dp-days-grid{display:grid;grid-template-columns:1fr;gap:10px;}
+@media(min-width: 481px) { .dp-days-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap:12px; } }
+
+.dp-day-box{background:var(--bg-2);border:1px solid var(--border);border-radius:10px;padding:12px;min-height:160px;display:flex;flex-direction:column;transition: border .2s;}
+.dp-day-box.drag-over { border: 2px dashed var(--a2); background: var(--glass); }
+
+.dp-day-hd{font-size:.8rem;font-weight:800;color:var(--t0);border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;}
+.dp-day-tasks-list{flex:1;display:flex;flex-direction:column;gap:8px;}
+
+.dp-task-item{background:var(--bg-3);border:1px solid var(--border);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px;font-size:.8rem;position:relative;}
+.dp-task-top-row { display: flex; align-items: flex-start; gap: 8px; }
+.dp-task-text{flex:1;color:var(--t1);word-break:break-all;line-height:1.4;font-weight:500;}
+
+.dp-task-item.status-done { border-right: 4px solid var(--e); }
+.dp-task-item.status-done .dp-task-text { text-decoration:line-through; color:var(--t4); opacity:0.6; }
+.dp-task-item.status-progress { border-right: 4px solid var(--b2); }
+.dp-task-item.status-pending { border-right: 4px solid var(--d); }
+.dp-task-item.status-failed { border-right: 4px solid var(--c); }
+
+.dp-task-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 4px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.03); }
+.task-status-select { background: var(--bg-4); border: 1px solid var(--border); color: var(--t2); font-size: 0.72rem; padding: 2px 4px; border-radius: 4px; font-family: inherit; }
+.task-progress-wrapper { display: flex; align-items: center; gap: 4px; width: 85px; }
+.task-progress-input { width: 42px; background: var(--bg-4); border: 1px solid var(--border); color: var(--t1); text-align: center; font-size: 0.72rem; padding: 2px; border-radius: 4px; }
+
+.dp-side-box{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;}
+@media(min-width: 992px) { .dp-side-box { position:sticky; top:20px; height:calc(100vh - 120px); overflow-y:auto; } }
+.dp-bank-list{margin-top:10px;display:flex;flex-direction:column;gap:6px;}
+
+.dp-bank-item{background:var(--bg-4);border:1px solid var(--border);border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:6px;font-size:.8rem;border-right:4px solid var(--a2);cursor:grab;}
+.dp-bank-item:active { cursor: grabbing; }
+.dp-bank-item-actions { display:flex; justify-content:space-between; align-items:center; margin-top:2px; }
+.btn-add-from-bank { background: rgba(59,130,246,0.12); color: var(--a2); border: 1px solid rgba(59,130,246,0.2); padding: 4px 8px; border-radius: 4px; font-size: 0.72rem; cursor: pointer; font-weight: bold; }
+
+.modal-overlay{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;}
+@media(min-width: 576px) { .modal-overlay { align-items:center; padding:16px; } }
+.modal-overlay.open{opacity:1;pointer-events:all;}
+
+.modal{background:var(--bg-2);border:1px solid var(--border2);border-top-left-radius:var(--r2);border-top-right-radius:var(--r2);width:100%;max-height:85vh;overflow-y:auto;}
+@media(min-width: 576px) { .modal { border-radius:var(--r2); max-width:460px; } }
+
+.modal-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.modal-title{font-size:.95rem;font-weight:800;color:var(--t0);}
+.modal-close{border:none;background:none;color:var(--t3);cursor:pointer;font-size:1.3rem;}
+.modal-body{padding:16px 20px;}
+.form-group{margin-bottom:12px;}
+.form-label{font-size:.75rem;font-weight:700;color:var(--t2);margin-bottom:6px;display:block;}
+.form-input, .form-select{width:100%;padding:11px 12px;background:var(--bg-3);border:1px solid var(--border2);border-radius:var(--r);color:var(--t1);font-size:.85rem;}
+
+#toast-container{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:3000;display:flex;flex-direction:column;width:90%;max-width:320px;}
+.toast{background:var(--bg-3);border:1px solid var(--border3);border-radius:10px;padding:10px 16px;font-size:.8rem;color:var(--t1);text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4);margin-bottom:6px;}
+
+#print-table-container { display: none; }
+@media print {
+  @page { size: A4 portrait; margin: 15mm 12mm; }
+  body { background: #ffffff !important; color: #000000 !important; font-size: 11pt !important; padding: 0 !important; margin: 0 !important; }
+  #app-sidebar, .topbar, .form-group, .dp-side-box, .btn, button, #toast-container, .evaluation-panel, .guide-table-container, input, select { display: none !important; }
+  .view { display: block !important; padding: 0 !important; margin: 0 !important; }
+  .dp-weeks-matrix { display: none !important; }
+  #print-table-container { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+  
+  .print-main-title { text-align: center; color: #1e40af !important; font-size: 18pt !important; font-weight: 800 !important; margin-bottom: 6px !important; }
+  .print-sub-title { text-align: center; color: #475569 !important; font-size: 11pt !important; margin-bottom: 20px !important; }
+  .print-table { width: 100% !important; border-collapse: collapse !important; background: #ffffff !important; page-break-inside: auto; }
+  .print-table tr { page-break-inside: avoid; page-break-after: auto; }
+  .print-table th, .print-table td { border: 1.5px solid #475569 !important; padding: 8px 10px !important; text-align: right !important; vertical-align: top !important; }
+  .print-table th { background-color: #1e40af !important; color: #ffffff !important; font-weight: 700 !important; font-size: 11pt !important; }
+  .print-table td { color: #000000 !important; font-size: 10.5pt !important; }
+  .print-table-week-title { background-color: #f1f5f9 !important; color: #1e40af !important; font-weight: 800 !important; text-align: center !important; font-size: 12pt !important; padding: 6px !important; }
+  .print-tasks-list { padding-right: 16px; margin: 0; }
+  .print-tasks-list li { margin-bottom: 6px !important; list-style-type: square !important; color: #000000 !important; line-height: 1.5; }
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <aside class="sidebar" id="app-sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">✓</div>
+      <div class="logo-text">مِـثـابَـر</div>
+    </div>
+    <div class="nav-section">
+      <button class="nav-item active" id="btn-nav-dashboard" onclick="switchView('dashboard')">
+        <span class="nav-icon">📊</span><span class="nav-text">لوحة التحكم</span>
+      </button>
+      <button class="nav-item" id="btn-nav-dayplanner" onclick="switchView('dayplanner')">
+        <span class="nav-icon">🗓️</span><span class="nav-text">المخطط اليومي</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <h1 class="topbar-title" id="view-title-text">لوحة التحكم ومعدل إنجازك الشخصي</h1>
+      <button class="btn btn-ghost btn-sm" onclick="toggleTheme()">🌓 مظهر</button>
+    </header>
+
+    <div class="view active" id="view-dashboard">
+      <div class="view-body">
+        <div class="evaluation-panel">
+          <h2 style="font-size:1.1rem; font-weight:800; color:var(--t0); margin-bottom:4px;">📈 معدل إنجازك الشخصي التراكمي (المطور)</h2>
+          <p style="font-size:0.8rem; color:var(--t2); margin-bottom:15px;">يتم احتساب مستواك الإجمالي بناءً على نسب الإنجاز الفعلية المحددة لكل مهمة وعادة في المخطط.</p>
+          
+          <div class="eval-grid">
+            <div class="eval-card">
+              <div class="eval-title">معدل الإنجاز العام</div>
+              <div class="eval-value" id="eval-pct-val">0%</div>
+              <div class="prog-bar-container"><div class="prog-bar-fill" id="eval-pct-bar"></div></div>
+            </div>
+            <div class="eval-card">
+              <div class="eval-title">إحصائيات المهام الحالية</div>
+              <div style="font-size:0.82rem; text-align:right; margin-top:6px; color:var(--t2); line-height:1.6;">
+                <div>✅ تم إنجازها بالكامل: <b id="eval-count-done" style="color:var(--e);">0</b></div>
+                <div>🛠️ جاري العمل عليها: <b id="eval-count-progress" style="color:var(--b2);">0</b></div>
+                <div>⏳ لم تبدأ بعد: <b id="eval-count-pending" style="color:var(--d);">0</b></div>
+              </div>
+            </div>
+            <div class="eval-card">
+              <div class="eval-title">مرتبة الأداء الحالية</div>
+              <div class="badge-status badge-gold" id="eval-grade-text" style="margin-top:12px;">مبتدئ</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-table-container">
+          <h3 style="font-size:0.95rem; font-weight:800; color:var(--t0); margin-bottom:4px;">📊 دليل معايير التقييم الموسع ومراتب المثابرة</h3>
+          <p style="font-size:0.75rem; color:var(--t2); margin-bottom:10px;">نظام متكامل لتقييم انضباطك الشخصي بناءً على مجموع نسب الأداء التراكمية:</p>
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>النسبة التراكمية</th>
+                <th>مرتبة الأداء المكتسبة</th>
+                <th>المستوى والمؤشر السلوكي</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="color:var(--e); font-weight:bold;">95% إلى 100%</td>
+                <td style="font-weight:bold; color:var(--e);">المثابر الماسي الاستثنائي 💎</td>
+                <td>انضباط تام، التزام مطلق بالورد، السنن، والعادات دون أي تقصير.</td>
+              </tr>
+              <tr>
+                <td style="color:var(--d); font-weight:bold;">90% إلى 94%</td>
+                <td style="font-weight:bold; color:var(--d);">المثابر الذهبي المتميز 👑</td>
+                <td>أداء مرجعي رائع جداً، ثبات ممتاز على الأهداف الأساسية واليومية.</td>
+              </tr>
+              <tr>
+                <td style="color:var(--b2); font-weight:bold;">80% إلى 89%</td>
+                <td style="font-weight:bold; color:var(--b2);">مكافح طموح متقدم ✨</td>
+                <td>خطوات متقدمة نحو الالتزام، إنتاجية عالية تتجاوز المعوقات.</td>
+              </tr>
+              <tr>
+                <td style="color:var(--b); font-weight:bold;">65% إلى 79%</td>
+                <td style="font-weight:bold; color:var(--b);">مستمر متطور ملحوظ 👍</td>
+                <td>أداء جيد، لكن يتطلب حصر المشتتات والتركيز لرفع كفاءة اليوم.</td>
+              </tr>
+              <tr>
+                <td style="color:var(--t2); font-weight:bold;">50% إلى 64%</td>
+                <td style="font-weight:bold; color:var(--t2);">مُنضبط ناشئ ⏱️</td>
+                <td>محاولات طيبة للبناء ولكن نسبة المهام الفائتة أو المؤجلة تحتاج علاج.</td>
+              </tr>
+              <tr>
+                <td style="color:var(--c); font-weight:bold;">1% إلى 49%</td>
+                <td style="font-weight:bold; color:var(--c);">في بداية الطريق 🌱</td>
+                <td>مرحلة التأسيس الأولى، تحتاج إلى تقليل المهام المتراكمة والبدء الفعلي.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" id="view-dayplanner">
+      <div class="view-body">
+        <div style="background:var(--bg-2); padding:14px; border-radius:12px; border:1px solid var(--border); display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:16px;">
+          <div style="flex:1; min-width:110px;">
+            <label class="form-label">عدد أيام الخطة:</label>
+            <input type="number" id="dp-days-count" class="form-input" value="14" min="1" max="90" onchange="updatePlannerDaysConfig()">
+          </div>
+          <div style="flex:1; min-width:140px;">
+            <label class="form-label">تاريخ بدء الخطة:</label>
+            <input type="date" id="dp-startdate" class="form-input" onchange="updatePlannerDaysConfig()">
+          </div>
+          <div style="width:100%; display:flex; gap:8px; margin-top:4px;">
+            <button class="btn btn-primary" style="flex:1;" onclick="triggerNativePDFPrint()">📄 تصدير للطباعة والـ PDF مع الحالات والنسب</button>
+          </div>
+        </div>
+
+        <div class="dp-container">
+          <div class="dp-main-content">
+            <div class="dp-weeks-matrix" id="dp-weeks-matrix-container"></div>
+            <div id="print-table-container"></div>
+          </div>
+
+          <div class="dp-side-box">
+            <h3 style="font-size:0.88rem; font-weight:800; color:var(--t0); margin-bottom:2px;">📌 بنك المهام العائمة</h3>
+            <p style="font-size:0.72rem; color:var(--t3); margin-bottom:10px;">اسحب المهام أو استخدم الجدولة السريعة لتعيينها للأيام.</p>
+            
+            <div style="display:flex; gap:6px; margin-bottom:12px;">
+              <input type="text" id="dp-bank-input" class="form-input" placeholder="إضافة مهمة مخصصة جديدة..." onkeydown="if(event.key==='Enter')addCustomTaskToBank()">
+              <button class="btn btn-primary btn-icon" style="height:42px; width:42px;" onclick="addCustomTaskToBank()">+</button>
+            </div>
+            <div class="dp-bank-list" id="dp-bank-list-element"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-overlay" id="modal-day-task">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">📌 إضافة مهمة مخصصة لليوم</h3>
+      <button class="modal-close" onclick="closeModal('modal-day-task')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="day-task-target-date">
+      <div class="form-group">
+        <label class="form-label">تفاصيل المهمة</label>
+        <input type="text" id="day-task-name-input" class="form-input" placeholder="اكتب تفاصيل المهمة المخصصة...">
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('modal-day-task')">إلغاء</button>
+        <button class="btn btn-primary btn-sm" onclick="saveDayTaskData()">إدراج وحفظ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-bank-assign">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">🗓️ جدولة المهمة وتوزيعها</h3>
+      <button class="modal-close" onclick="closeModal('modal-bank-assign')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="assign-bank-task-name">
+      <div class="form-group">
+        <label class="form-label">اختر اليوم المستهدف لإضافة المهمة إليه:</label>
+        <select id="assign-bank-date-select" class="form-select"></select>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('modal-bank-assign')">إلغاء</button>
+        <button class="btn btn-primary btn-sm" onclick="saveBankTaskToSelectedDate()">تأكيد الإدراج</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script>
+const ST = {
+  theme: 'dark',
+  dpDays: 14,
+  dpStartDate: new Date().toISOString().split('T')[0],
+  dpTasks: {}, 
+  dpBank: [
+    { id: 'b1', name: '📖 ورد يومي 10 أوجه' },
+    { id: 'b2', name: '🔄 مراجعة المحفوظ وتثبيته' },
+    { id: 'b3', name: '📑 تدبر القرآن الكريم وتأمله' },
+    { id: 'b4', name: '🕌 صلاة السنن الرواتب' },
+    { id: 'b5', name: '🌅 المحافظة على أذكار الصباح والمساء' },
+    { id: 'b6', name: '📿 الأذكار الواردة بعد الصلاة' },
+    { id: 'b7', name: '🕌 إدراك تكبيرة الإحرام جماعة' },
+    { id: 'b8', name: '☀️ صلاة سنة الضحى' },
+    { id: 'b9', name: '🌌 صلاة الوتر قبل النوم' },
+    { id: 'b10', name: '🎓 حفظ أبيات شعرية أو متون' },
+    { id: 'b11', name: '📚 قراءة 10 صفحات من كتاب نافع' },
+    { id: 'b12', name: '🏃‍♂️ ممارسة الرياضة لمدة 20 دقيقة' },
+    { id: 'b13', name: '🍽️ المساعدة في تحضير الوجبات' },
+    { id: 'b14', name: '🧹 ترتيب الغرفة والمكتب الشخصي' },
+    { id: 'b15', name: '📵 اعتزل الشاشات' },
+    { id: 'b16', name: '🗓️ التخطيط للأسبوع أو الشهر الحالي' }
+  ]
+};
+
+let draggedText = '';
+
+function uid() { return 'id-' + Math.random().toString(36).substr(2, 9); }
+function getArDayName(dateObj) { return ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][dateObj.getDay()]; }
+
+function saveToLocalStorage() { localStorage.setItem('mothaber_usercentric_state_v2', JSON.stringify(ST)); }
+function loadFromLocalStorage() {
+  try {
+    const data = localStorage.getItem('mothaber_usercentric_state_v2');
+    if(data) {
+      const parsed = JSON.parse(data);
+      if(parsed.dpTasks) ST.dpTasks = parsed.dpTasks;
+      if(parsed.dpDays) ST.dpDays = parsed.dpDays;
+      if(parsed.dpStartDate) ST.dpStartDate = parsed.dpStartDate;
+      if(parsed.theme) ST.theme = parsed.theme;
+      if(parsed.dpBank) ST.dpBank = parsed.dpBank; 
+    } else {
+      const oldData = localStorage.getItem('mothaber_usercentric_state');
+      if(oldData) {
+        const oldParsed = JSON.parse(oldData);
+        if(oldParsed.dpTasks) {
+          Object.keys(oldParsed.dpTasks).forEach(k => {
+            oldParsed.dpTasks[k] = oldParsed.dpTasks[k].map(t => ({
+              id: t.id || uid(),
+              name: t.name,
+              status: t.done ? 'done' : 'pending',
+              progress: t.done ? 100 : 0
+            }));
+          });
+          ST.dpTasks = oldParsed.dpTasks;
+        }
+      }
+    }
+  } catch(e) {}
+}
+
+function toggleTheme() {
+  ST.theme = ST.theme === 'dark' ? 'light' : 'dark'; saveToLocalStorage();
+  document.body.classList.toggle('light', ST.theme === 'light');
+}
+
+function switchView(viewId) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  
+  document.getElementById('view-' + viewId).classList.add('active');
+  const navBtn = document.getElementById('btn-nav-' + viewId);
+  if(navBtn) navBtn.classList.add('active');
+  
+  if(viewId === 'dashboard') renderDashboardEvaluation();
+  if(viewId === 'dayplanner') renderDayPlannerMatrix();
+}
+
+function showToast(msg) {
+  const container = document.getElementById('toast-container');
+  if(!container) return;
+  const el = document.createElement('div'); el.className = 'toast'; el.innerText = msg;
+  container.appendChild(el); setTimeout(() => el.remove(), 2500);
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function renderDashboardEvaluation() {
+  let totalTasks = 0;
+  let sumProgress = 0;
+  let countDone = 0;
+  let countProgress = 0;
+  let countPending = 0;
+  
+  Object.keys(ST.dpTasks).forEach(dateKey => {
+    ST.dpTasks[dateKey].forEach(t => {
+      totalTasks++;
+      const prog = parseInt(t.progress) || 0;
+      const status = t.status || 'pending';
+      
+      sumProgress += prog;
+      
+      if(status === 'done') countDone++;
+      else if(status === 'progress') countProgress++;
+      else if(status === 'pending') countPending++;
+    });
+  });
+  
+  const pct = totalTasks > 0 ? Math.round(sumProgress / totalTasks) : 0;
+  
+  document.getElementById('eval-pct-val').innerText = pct + '%';
+  document.getElementById('eval-pct-bar').style.width = pct + '%';
+  document.getElementById('eval-count-done').innerText = countDone;
+  document.getElementById('eval-count-progress').innerText = countProgress;
+  document.getElementById('eval-count-pending').innerText = countPending;
+  
+  let grade = 'في بداية الطريق 🌱';
+  if(pct >= 95) grade = 'المثابر الماسي الاستثنائي 💎';
+  else if(pct >= 90) grade = 'المثابر الذهبي المتميز 👑';
+  else if(pct >= 80) grade = 'مكافح طموح متقدم ✨';
+  else if(pct >= 65) grade = 'مستمر متطور ملحوظ 👍';
+  else if(pct >= 50) grade = 'مُنضبط ناشئ ⏱️';
+  
+  document.getElementById('eval-grade-text').innerText = grade;
+}
+
+function addCustomTaskToBank() {
+  const input = document.getElementById('dp-bank-input');
+  const txt = input.value.trim();
+  if(!txt) return;
+  ST.dpBank.push({ id: uid(), name: txt });
+  input.value = ''; saveToLocalStorage(); renderFloatingBankList(); showToast('تمت إضافة المهمة لبنك المهام');
+}
+
+function renderFloatingBankList() {
+  const container = document.getElementById('dp-bank-list-element');
+  if(!container) return;
+  container.innerHTML = ST.dpBank.map(item => `
+    <div class="dp-bank-item" draggable="true" ondragstart="handleDragStart('${item.name.replace(/'/g, "\\'")}')">
+      <span style="font-weight:600; color:var(--t1); line-height:1.4;">${item.name}</span>
+      <div class="dp-bank-item-actions">
+        <button class="btn-add-from-bank" onclick="openBankAssignModal('${item.name.replace(/'/g, "\\'")}')">🗓️ جدولة سريعة</button>
+        <button style="background:none; border:none; color:var(--c); font-size:0.8rem; cursor:pointer;" onclick="removeBankItem('${item.id}')">حذف</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function handleDragStart(text) { draggedText = text; }
+
+function removeBankItem(id) {
+  ST.dpBank = ST.dpBank.filter(x => x.id !== id);
+  saveToLocalStorage(); renderFloatingBankList();
+}
+
+function openBankAssignModal(taskName) {
+  document.getElementById('assign-bank-task-name').value = taskName;
+  const select = document.getElementById('assign-bank-date-select');
+  select.innerHTML = '';
+  
+  const start = new Date(ST.dpStartDate);
+  for(let i=0; i<ST.dpDays; i++) {
+    const dStr = start.toISOString().split('T')[0];
+    const lbl = getArDayName(start) + ` (${start.getDate()}/${start.getMonth()+1})`;
+    select.insertAdjacentHTML('beforeend', `<option value="${dStr}">${lbl}</option>`);
+    start.setDate(start.getDate() + 1);
+  }
+  openModal('modal-bank-assign');
+}
+
+function saveBankTaskToSelectedDate() {
+  const targetDate = document.getElementById('assign-bank-date-select').value;
+  const taskName = document.getElementById('assign-bank-task-name').value;
+  
+  if(!ST.dpTasks[targetDate]) ST.dpTasks[targetDate] = [];
+  ST.dpTasks[targetDate].push({ id: uid(), name: taskName, status: 'pending', progress: 0 });
+  
+  saveToLocalStorage(); closeModal('modal-bank-assign'); renderDayPlannerMatrix(); showToast('تمت جدولة المهمة بنجاح');
+}
+
+function updatePlannerDaysConfig() {
+  ST.dpDays = parseInt(document.getElementById('dp-days-count').value) || 14;
+  ST.dpStartDate = document.getElementById('dp-startdate').value;
+  saveToLocalStorage(); renderDayPlannerMatrix();
+}
+
+function changeTaskStatus(date, taskId, newStatus) {
+  const task = ST.dpTasks[date]?.find(x => x.id === taskId);
+  if(task) {
+    task.status = newStatus;
+    if(newStatus === 'done') task.progress = 100;
+    if(newStatus === 'pending') task.progress = 0;
+    saveToLocalStorage();
+    renderDayPlannerMatrix();
+  }
+}
+
+function changeTaskProgress(date, taskId, val) {
+  let parsed = parseInt(val);
+  if(isNaN(parsed)) parsed = 0;
+  if(parsed < 0) parsed = 0;
+  if(parsed > 100) parsed = 100;
+  
+  const task = ST.dpTasks[date]?.find(x => x.id === taskId);
+  if(task) {
+    task.progress = parsed;
+    if(parsed === 100) task.status = 'done';
+    else if(parsed > 0 && task.status !== 'done') task.status = 'progress';
+    else if(parsed === 0) task.status = 'pending';
+    saveToLocalStorage();
+  }
+}
+
+function renderDayPlannerMatrix() {
+  const matrixContainer = document.getElementById('dp-weeks-matrix-container');
+  const printTableContainer = document.getElementById('print-table-container');
+  if(!matrixContainer) return;
+  
+  const start = new Date(ST.dpStartDate);
+  let currentDayPointer = new Date(start.getTime());
+  
+  let matrixHTML = '';
+  let tableHTML = `
+    <h2 class="print-main-title">مخطط الإنجاز والمثابرة الشخصي الشامل</h2>
+    <p class="print-sub-title">تقرير تفصيلي مطبوع للأيام والمهام موضحاً به حالة التنفيذ ونسبة الإنجاز الفردية لكل مهمة</p>
+    <table class="print-table">
+      <thead><tr><th style="width:30%;">اليوم والتاريخ</th><th style="width:70%;">كافة المهام والعادات المدرجة وحالتها ونسب نجاحها</th></tr></thead><tbody>
+  `;
+  
+  let dayCounter = 0;
+  let weekCounter = 1;
+  
+  const statusLabels = { 'pending': '⏳ لم تبدأ', 'progress': '🛠️ جاري العمل', 'done': '✅ تم الإنجاز', 'failed': '❌ فائتة/مؤجلة' };
+  
+  while(dayCounter < ST.dpDays) {
+    matrixHTML += `
+      <div class="dp-week-block">
+        <div class="dp-week-title">📅 الأسبوع التخطيطي ${weekCounter}</div>
+        <div class="dp-days-grid">
+    `;
+    
+    tableHTML += `<tr><td colspan="2" class="print-table-week-title">الأسـبـوع التخطيطي ${weekCounter}</td></tr>`;
+    
+    for(let i=0; i<7 && dayCounter < ST.dpDays; i++) {
+      const dateStr = currentDayPointer.toISOString().split('T')[0];
+      const dayLabel = getArDayName(currentDayPointer);
+      const displayDateNum = currentDayPointer.getDate() + '/' + (currentDayPointer.getMonth() + 1);
+      
+      const tasks = ST.dpTasks[dateStr] || [];
+      
+      const tasksHTML = tasks.map(t => {
+        const currentStatus = t.status || 'pending';
+        const currentProgress = t.progress !== undefined ? t.progress : 0;
+        
+        return `
+          <div class="dp-task-item status-${currentStatus}">
+            <div class="dp-task-top-row">
+              <span class="dp-task-text">${t.name}</span>
+              <button style="background:none; border:none; color:var(--c); font-size:0.85rem; padding:2px; cursor:pointer;" onclick="deleteDayTask('${dateStr}','${t.id}')">✕</button>
+            </div>
+            <div class="dp-task-meta-row">
+              <select class="task-status-select" onchange="changeTaskStatus('${dateStr}','${t.id}', this.value)">
+                <option value="pending" ${currentStatus==='pending'?'selected':''}>⏳ لم تبدأ</option>
+                <option value="progress" ${currentStatus==='progress'?'selected':''}>🛠️ جاري</option>
+                <option value="done" ${currentStatus==='done'?'selected':''}>✅ تم</option>
+                <option value="failed" ${currentStatus==='failed'?'selected':''}>❌ فائتة</option>
+              </select>
+              <div class="task-progress-wrapper">
+                <input type="number" class="task-progress-input" value="${currentProgress}" min="0" max="100" onchange="changeTaskProgress('${dateStr}','${t.id}', this.value)" onblur="renderDayPlannerMatrix()">
+                <span style="font-size:0.7rem; color:var(--t3);">%</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      
+      matrixHTML += `
+        <div class="dp-day-box" 
+             ondragover="event.preventDefault(); this.classList.add('drag-over');" 
+             ondragleave="this.classList.remove('drag-over');" 
+             ondrop="handleTaskDrop(event, '${dateStr}'); this.classList.remove('drag-over');">
+          <div class="dp-day-hd">
+            <span>${dayLabel} <small style="color:var(--t3);">(${displayDateNum})</small></span>
+            <button class="btn btn-ghost" style="padding:2px 8px; font-size:0.75rem; border-radius:6px;" onclick="openAddDayTaskModal('${dateStr}')">+ أضف</button>
+          </div>
+          <div class="dp-day-tasks-list">${tasksHTML || '<span style="color:var(--t4); font-size:0.72rem; text-align:center; padding:16px; display:block;">اسحب المهام العائمة إلى هنا</span>'}</div>
+        </div>
+      `;
+      
+      const printLiItems = tasks.map(t => {
+        const statLbl = statusLabels[t.status || 'pending'] || '⏳ لم تبدأ';
+        const progVal = t.progress !== undefined ? t.progress : 0;
+        return `<li><b>${t.name}</b> — الحالة: [${statLbl}] — نسبة الإنجاز: [${progVal}%]</li>`;
+      }).join('');
+      
+      tableHTML += `
+        <tr>
+          <td><b>${dayLabel}</b><br><small style="color:#475569;">${dateStr}</small></td>
+          <td>${printLiItems ? `<ul class="print-tasks-list" style="margin:0; padding-right:15px;">${printLiItems}</ul>` : '<span style="color:#64748b; font-style:italic;">لا توجد مهام مجدولة اليوم</span>'}</td>
+        </tr>
+      `;
+      
+      currentDayPointer.setDate(currentDayPointer.getDate() + 1);
+      dayCounter++;
+    }
+    matrixHTML += `</div></div>`;
+    weekCounter++;
+  }
+  
+  tableHTML += `</tbody></table>`;
+  matrixContainer.innerHTML = matrixHTML;
+  printTableContainer.innerHTML = tableHTML;
+  renderFloatingBankList();
+}
+
+function handleTaskDrop(e, dateStr) {
+  e.preventDefault();
+  if (!draggedText) return;
+  if (!ST.dpTasks[dateStr]) ST.dpTasks[dateStr] = [];
+  ST.dpTasks[dateStr].push({ id: uid(), name: draggedText, status: 'pending', progress: 0 });
+  draggedText = '';
+  saveToLocalStorage(); renderDayPlannerMatrix(); showToast('تم إسقاط المهمة بنجاح');
+}
+
+function openAddDayTaskModal(dateStr) {
+  document.getElementById('day-task-target-date').value = dateStr;
+  document.getElementById('day-task-name-input').value = '';
+  openModal('modal-day-task');
+}
+
+function saveDayTaskData() {
+  const dateStr = document.getElementById('day-task-target-date').value;
+  const name = document.getElementById('day-task-name-input').value.trim();
+  if(!name) return;
+  
+  if(!ST.dpTasks[dateStr]) ST.dpTasks[dateStr] = [];
+  ST.dpTasks[dateStr].push({ id: uid(), name, status: 'pending', progress: 0 });
+  
+  saveToLocalStorage(); closeModal('modal-day-task'); renderDayPlannerMatrix(); showToast('تمت إضافة المهمة المخصصة');
+}
+
+function deleteDayTask(date, id) {
+  ST.dpTasks[date] = ST.dpTasks[date].filter(x => x.id !== id);
+  saveToLocalStorage(); renderDayPlannerMatrix(); showToast('تم حذف المهمة');
+}
+
+function triggerNativePDFPrint() {
+  showToast('🔄 جاري تهيئة التقرير التفصيلي للطباعة وحفظ PDF...');
+  setTimeout(() => { window.print(); }, 400);
+}
+
+window.addEventListener('load', () => {
+  loadFromLocalStorage();
+  document.getElementById('dp-days-count').value = ST.dpDays;
+  document.getElementById('dp-startdate').value = ST.dpStartDate;
+  document.body.classList.toggle('light', ST.theme === 'light');
+  
+  renderDashboardEvaluation();
+  renderDayPlannerMatrix();
+});
+</script>
+</body>
+</html>
